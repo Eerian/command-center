@@ -1,0 +1,1495 @@
+/* Modern Animated Background */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/*regular bg*/
+
+
+
+/* .animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #375a96, #476aa5);
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.25);
+    background-size: cover;
+  z-index: -1; */
+
+  /* Holiday background */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  /* filter: saturate(1.18) contrast(1.08); */
+  background-image: url("images/fall-bg-3.png");
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  /* optional soft vignette for depth */
+  box-shadow: none;
+}
+
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Emergency Rooms / External Pages Styling */
+.emergency-content {
+  flex: 1;
+  padding: 40px 20px;
+  animation: fadeIn 1s ease-out 0.3s both;
+}
+
+/* .glass-table-container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  overflow: hidden;
+} */
+.glass-table-container {
+background: rgba(255, 150, 51, 0.65);
+backdrop-filter: blur(50px);
+-webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  position: relative;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  overflow: hidden;
+}
+
+.glass-table-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(210, 230, 255, 0.10);
+  pointer-events: none;
+}
+
+.modern-table {
+  color: rgba(255, 255, 255, 0.95) !important;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.modern-table thead {
+  background: rgba(173, 181, 189, 0.3) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.modern-table thead th {
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: none;
+  padding: 15px;
+  text-align: center;
+}
+
+.modern-table tbody tr {
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.modern-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.modern-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.01);
+}
+
+.modern-table tbody td {
+  color: rgba(255, 255, 255, 0.9) !important;
+  border: none;
+  padding: 12px 15px;
+  text-align: center;
+  font-weight: 500;
+}
+
+#outsideEmergency,
+#insideEmergency {
+  font-size: 1.2rem;
+}
+
+.external-table {
+  text-align: center;
+  font-weight: bold;
+}
+
+.hospital-title {
+  text-align: center;
+}
+
+h5 {
+  text-align: center;
+}
+
+/* Modern Header */
+.header {
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.20) 10%,
+    rgba(20, 40, 75, 0.95) 40%,
+    rgba(7, 27, 53, 1) 100%
+  );
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* glow effects */
+  box-shadow: inset 40px 0 60px rgba(255, 255, 255, 0.25),
+              0 12px 40px rgba(0, 0, 0, 0.55);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  position: relative;
+  z-index: 10;
+}
+
+
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tc-title {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.06em;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+    overflow-y: hidden;
+
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+form {
+  width: 100%;
+  max-width: 1400px;
+  text-align: center;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* Keep opacity animation off the footer's ancestors so its blur reaches the landscape. */
+.main-content .button-row {
+  animation: fadeIn 1s ease-out 0.3s both;
+}
+
+/* Glassmorphism Buttons */
+/* .btn-main {
+  margin: 0;
+  width: 280px;
+  height: 160px;
+  border: none;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+} */
+ .btn-main {
+  position: relative;
+  overflow: hidden;
+    opacity: 0.94;
+  backdrop-filter: blur(8px) saturate(90%);
+  -webkit-backdrop-filter: blur(8px) saturate(90%);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* this controls the glass/transparency feel */
+.btn-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.07) 35%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  z-index: 1;
+}
+
+.btn-main .btn-text {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+
+
+/* Fallback for buttons without .btn-text span */
+.btn-main:not(.glass-btn) {
+  color: white !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+/* .glass-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255,255,255,0.45) 0%,
+    rgba(255,255,255,0.15) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+} */
+
+
+/* .glass-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} */
+
+.glass-btn {
+  position: relative;
+  overflow: hidden;
+
+  /* existing stuff stays… then add: */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.02)
+  );
+}
+
+/* Button Color Variants with Glassmorphism */
+.btn-main.btn-success {
+  background: linear-gradient(135deg, #2ecc71cc, #27ae60dd);
+}
+
+.btn-main.btn-success:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 40px 0 rgba(25, 135, 84, 0.5);
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.btn-main.btn-primary {
+  background: linear-gradient(135deg, #3b82f6cc, #2563ebdd);
+}
+
+.btn-main.btn-primary:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 40px 0 rgba(13, 110, 253, 0.5);
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.btn-main.btn-warning {
+  background: linear-gradient(135deg, #facc15cc, #eab308dd);
+}
+
+.btn-main.btn-warning:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 40px 0 rgba(255, 193, 7, 0.5);
+  background: linear-gradient(135deg, #facc15, #eab308);
+}
+
+.btn-main.btn-danger {
+  background: linear-gradient(135deg, #ef4444cc, #dc2626dd);
+}
+
+.btn-main.btn-danger:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 40px 0 rgba(220, 53, 69, 0.5);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.btn-main.btn-info {
+   background: linear-gradient(135deg, #0dcaf0cc, #0dcaf0dd);
+}
+
+.btn-main.btn-info:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 40px 0 rgba(13, 202, 240, 0.5);
+  background: linear-gradient(135deg, rgba(13, 202, 240, 0.5), rgba(13, 202, 240, 0.7));
+}
+
+.btn-main:active {
+  transform: translateY(-4px) scale(1.02);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* Frosted glass contact bar. The autumn landscape supplies its warm color. */
+.main-content > form {
+  max-width: 1424px;
+}
+
+.modern-footer {
+  margin: 200px auto 10px;
+  padding: clamp(12px, 1.46vw, 26px) clamp(14px, 2.93vw, 52px);
+  max-width: 1424px;
+  min-height: clamp(84px, 7.55vw, 134px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: rgba(214, 178, 96, 0.26);
+  backdrop-filter: blur(14px) saturate(82%);
+  -webkit-backdrop-filter: blur(14px) saturate(82%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.modern-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.04) 30%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .modern-footer {
+    background: rgba(125, 73, 26, 0.85);
+  }
+}
+
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.footer-label {
+  display: block;
+  font-size: clamp(0.58rem, 0.95vw, 1rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: clamp(4px, 0.5vw, 8px);
+}
+
+.footer-value {
+  display: block;
+  font-size: clamp(0.7rem, 1.47vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+
+.modern-footer ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30% 32.2% 37.8%;
+  align-items: center;
+  gap: 0;
+}
+
+
+.modern-footer li {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 28px);
+  font-weight: 600;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: left;
+  text-shadow: 0 1px 3px rgba(65, 34, 8, 0.3);
+  padding: 0;
+}
+
+.modern-footer li + li {
+  padding-left: clamp(12px, 2.82vw, 50px);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.footer-contact {
+  min-width: 0;
+}
+
+.footer-icon {
+  flex: 0 0 auto;
+  width: clamp(40px, 4.5vw, 80px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #515267, #183d66 65%, #0b2d51);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.3),
+    0 4px 12px rgba(55, 30, 12, 0.16),
+    inset 0 1px 4px rgba(255, 255, 255, 0.16);
+}
+
+.footer-icon svg {
+  width: 56%;
+  height: 56%;
+}
+
+.modern-footer li:last-child .footer-value {
+  font-size: clamp(0.65rem, 1.32vw, 1.4375rem);
+  letter-spacing: -0.04em;
+}
+
+.footer-number {
+  white-space: nowrap;
+}
+
+li {
+  list-style-type: none;
+  margin: 10px;
+  font-weight: bold;
+}
+
+#monteLogo {
+  margin: 0;
+  width: 190px;
+  height: 36px;
+  /* filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3)); */
+  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.25));
+  transition: transform 0.3s ease;
+}
+
+
+#monteLogo:hover {
+  transform: scale(1.05);
+}
+
+#internal-ext {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
+/* INTERNAL NUMBER TABLE STYLE */
+
+.internal-klau-table,
+.internal-nw-table,
+.internal-foreman-table,
+.internal-cham-table,
+.internal-weiler-table,
+.internal-wakefield-table,
+.internal-wsq-table {
+  width: 600px;
+}
+
+.directory-wrapper {
+  display: flex;
+  width: 1210px;
+  margin: 0 auto;
+}
+
+/* .right-directory {
+    margin-left: 20px;
+} */
+
+.left-directory,
+.right-directory {
+  width: 625px;
+}
+
+.right-directory {
+  margin-left: 10px;
+}
+/* HEADERS */
+.internal-header {
+  margin: 0 auto;
+  width: 1210px;
+  padding: 10px;
+  padding-left: 3rem;
+  background: rgb(213, 53, 133);
+  color: white;
+}
+
+.hospital-header,
+.hospital-address {
+  width: 600px;
+  height: 40px;
+  background-color: pink;
+  padding: 7px;
+  font-weight: 700;
+}
+
+/* .internal-wakefield-table,
+.internal-cham-table,
+.internal-weiler-table, 
+.internal-wsq-table {
+    margin-left: 50px;
+}
+.weiler-address,
+.weiler-header,
+.cham-address,
+.cham-header,
+.wakefield-address,
+.wakefield-header,
+.wsq-address,
+.wsq-header {
+    margin-left: 50px;
+} */
+
+/* .internal-klau-table th,
+.internal-nw-table th {
+    background-color: #413f3f;
+    color: white;
+    
+} */
+
+/* .internal-cham-table,
+.internal-weiler-table,
+.internal-wakefield-table,
+.internal-wsq-table {
+    width: 600px;
+} */
+
+.hospital-address {
+  background-color: rgb(255, 205, 214);
+  font-weight: 500;
+}
+
+/* INTERNAL HOSPITAL NAVBAR */
+
+.hospitalSelection {
+  color: black;
+  text-decoration: none;
+}
+
+.selection {
+  padding: 1rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px; /* space between HOME and logo */
+}
+.homeBtn {
+  text-align: center;
+}
+
+/* On Call Page Styling */
+.oncall-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  animation: fadeIn 1s ease-out 0.3s both;
+  margin-top: 400px;
+}
+
+/* .oncall-container {
+  background: rgba(233, 227, 227, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 25px;
+  border: 1px solid rgba(37, 57, 238, 0.2);
+  padding: 50px 40px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+} */
+
+.oncall-container {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 50px 40px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+#oncallservices {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(0, 20, 60, 0.9);
+  text-shadow: none;
+  display: block;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+}
+
+.glass-select {
+  width: 100%;
+  padding: 18px 25px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  /* color: rgba(0, 20, 60, 0.9); */
+  /* background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3); */
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  padding-right: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: rgba(0, 20, 60, 0.9);
+}
+
+.glass-select:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.glass-select:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(0, 53, 102, 0.6);
+  box-shadow: 0 0 0 3px rgba(0, 53, 102, 0.3), 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.glass-select option {
+  background: #1a1a2e;
+  color: rgba(255, 255, 255, 0.95);
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.glass-select option:checked {
+  background: rgba(0, 53, 102, 0.5);
+  color: white;
+}
+
+.home-button {
+  background: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+  font-weight: 500;
+  padding: 4px 14px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+
+}
+
+.home-button:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Legacy select styling for other pages */
+select:not(.glass-select) {
+  margin-top: 2rem;
+  margin-right: 12rem;
+  width: 20rem;
+  height: 2rem;
+  font-size: 20px;
+}
+
+.faq {
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .button-row {
+    gap: 20px;
+  }
+  
+  .btn-main {
+    width: 240px;
+    height: 140px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+ .tc-title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.06em;
+}
+
+  
+  #monteLogo {
+    width: 150px;
+    height: 25px;
+  }
+  
+  .button-row {
+    gap: 15px;
+  }
+  
+  .btn-main {
+    width: 200px;
+    height: 120px;
+    font-size: 0.9rem;
+  }
+  
+  .modern-footer {
+    margin: 80px auto 40px;
+    padding: 12px 20px;
+  }
+
+  .modern-footer ul {
+    grid-template-columns: 1fr;
+  }
+
+  .modern-footer li {
+    padding: 18px 0;
+    gap: 18px;
+    text-align: left;
+  }
+
+  .modern-footer li + li {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .footer-value {
+    font-size: 1.15rem;
+    white-space: normal;
+  }
+
+  .modern-footer li:last-child .footer-value {
+    font-size: 1.05rem;
+    letter-spacing: 0;
+  }
+
+  .footer-icon {
+    width: 56px;
+  }
+
+  .footer-label {
+    font-size: 0.85rem;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 20px 10px;
+  }
+  
+  .btn-main {
+    width: 100%;
+    max-width: 280px;
+    height: 100px;
+  }
+  
+  .tc-title {
+    font-size: 1.2rem;
+  }
+  
+  .oncall-container {
+    padding: 30px 20px;
+  }
+  
+  #oncallservices {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+  
+  .glass-select {
+    padding: 15px 20px;
+    font-size: 1rem;
+    padding-right: 45px;
+  }
+}
+
+
+/* Santa Hat Overlay */
+/* .logo-wrapper {
+  position: relative;
+  display: inline-block;
+} */
+
+/* .santa-hat {
+  position: absolute;
+  width: 48px;
+  top: -19px;
+  right: -21px; 
+  transform: rotate(20deg);
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+} */
+
+
+/* -------- HOLIDAY SNOW LAYER -------- */
+/* .snow-fx {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999; 
+
+}
+
+
+
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+
+
+/* @keyframes snow-fall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(120vh);
+  }
+} */
+
+/* @keyframes snow-fall {
+  0% {
+    transform: translateX(0px) translateY(0);
+  }
+  100% {
+    transform: translateX(30px) translateY(120vh);
+  }
+} */
+
+/* Button snowcaps */
+/* .holiday-snowcap {
+  position: relative;
+  overflow: visible;
+} */
+
+/* Snow PNG without distortion */
+/* .holiday-snowcap::before {
+  content: "";
+  position: absolute;
+  top: -135px; 
+  left: 87%;
+  transform: translateX(-50%);
+
+  width: 40%; 
+  padding-top: 6%; 
+  
+  background: url("images/snowcap4.png") no-repeat center;
+  background-size: 100% auto;
+  pointer-events: none;
+  z-index: 10;
+} */
+
+/* Sparkle band container */
+.sparkle-band {
+  position: fixed;
+  bottom: 5px;              /* <-- adjust this to move it up/down */
+  left: 0;
+  width: 100%;
+  height: 30px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Individual dots */
+.sparkle-band .snowflake {
+  position: absolute;
+  top: 0;
+  color: rgba(255,255,255,0.9);
+  filter: blur(0.2px);
+}
+
+
+/* CHRISTMAS HOME PAGE THEME
+   Scoped to the homepage so existing directory/on-call pages retain their styles.
+   All snowfall is CSS-only; no new JavaScript is required. */
+body:has(.main-content .modern-footer) {
+  --winter-snow-opacity: .48; /* 0 = off; .48 = very light */
+  --winter-snow-speed: 43s;
+  --winter-header-height: 8.24vh;
+  isolation: isolate;
+  background: #b68f81;
+}
+body:has(.main-content .modern-footer) .animated-bg {
+  background: url('images/christmas-background-desktop.webp') center / 100% 100% no-repeat;
+  z-index: -1;
+  box-shadow: none;
+}
+/* Two sparse, slowly moving snow layers behind the actual UI. */
+body:has(.main-content .modern-footer) .animated-bg::before,
+body:has(.main-content .modern-footer) .animated-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 720px 420px;
+  opacity: var(--winter-snow-opacity);
+  animation: winter-snowfall var(--winter-snow-speed) linear infinite;
+}
+body:has(.main-content .modern-footer) .animated-bg::before {
+  background-image: url('images/snow-far.svg');
+}
+body:has(.main-content .modern-footer) .animated-bg::after {
+  background-image: url('images/snow-near.svg');
+  animation-duration: 31s;
+  animation-delay: -13s;
+  opacity: calc(var(--winter-snow-opacity) * .8);
+}
+@keyframes winter-snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 0 420px; }
+}
+/* Keep any previous decorative animation off the homepage. */
+body:has(.main-content .modern-footer) > :is(.snow, .winter-forest, .snow-fx, .sparkle-band) { display: none; }
+
+/* The original garland, bow and icy header rim are a separate transparent image. */
+body:has(.main-content .modern-footer) .header {
+  box-sizing: border-box;
+  height: var(--winter-header-height);
+  min-height: 0;
+  padding: 0 1.65vw 0 1.9vw;
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+  isolation: isolate;
+}
+body:has(.main-content .modern-footer) .header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 137.93%;
+  z-index: -1;
+  pointer-events: none;
+  background: url('images/christmas-header.png') center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 5px rgba(29, 20, 21, .35));
+}
+body:has(.main-content .modern-footer) #monteLogo {
+  display: block;
+  width: 11.8vw;
+  height: auto;
+  max-height: calc(var(--winter-header-height) * .72);
+  object-fit: contain;
+  filter: none;
+  transform: none;
+}
+body:has(.main-content .modern-footer) .tc-title {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(15px, 1.78vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+/* Match the original screenshot's proportional positioning on desktop. */
+body:has(.main-content .modern-footer) .main-content {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  min-height: calc(100vh - var(--winter-header-height));
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 6.53vh 0 7.95vh;
+  overflow: visible;
+}
+body:has(.main-content .modern-footer) .main-content > form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+body:has(.main-content .modern-footer) .main-content .button-row {
+  box-sizing: border-box;
+  position: relative;
+  left: .4vw;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .72vw;
+  width: 48.1vw;
+  margin: 0 auto 2.13vh;
+  animation: none;
+}
+body:has(.main-content .modern-footer) .main-content .button-row + .button-row { margin-bottom: 0; }
+/* Real button elements and live text over the extracted, text-free glass textures. */
+body:has(.main-content .modern-footer) .main-content .btn-main {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 19.6vh;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 1.45vw;
+  background: var(--winter-button) center / 100% 100% no-repeat;
+  box-shadow: 0 7px 13px rgba(21, 18, 24, .42);
+font-family: 'Segoe UI', Arial, sans-serif;
+font-size: clamp(14px, 1.2vw, 24px);
+font-weight: 600;
+letter-spacing: 0.5px;
+line-height: 1.25;
+  text-transform: uppercase;
+  transition: filter .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-main { height: 18.18vh; }
+body:has(.main-content .modern-footer) .main-content .btn-main::before,
+body:has(.main-content .modern-footer) .main-content .btn-main::after { content: none; }
+body:has(.main-content .modern-footer) .main-content .btn-main .btn-text {
+  display: block;
+  width: auto;
+  max-width: 96%;
+  color: #fffefa;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .52);
+}
+body:has(.main-content .modern-footer) .main-content .button-row:first-of-type .btn-text { max-width: 86%; }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-success { --winter-button: url('images/button-green.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-primary { --winter-button: url('images/button-blue.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-warning { --winter-button: url('images/button-gold.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-danger { --winter-button: url('images/button-stemi.png'); }
+body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-danger:nth-child(2) { --winter-button: url('images/button-stroke.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-info { --winter-button: url('images/button-teal.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main:is(:hover, :focus-visible, :active) {
+  background: var(--winter-button) center / 100% 100% no-repeat;
+  filter: brightness(1.09);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 16px rgba(21, 18, 24, .46);
+}
+body:has(.main-content .modern-footer) .main-content .btn-main:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+body:has(.main-content .modern-footer) .main-content .btn-main:active { transform: translateY(0); filter: brightness(.97); }
+
+/* Warm, frosted matte gold contact bar; no animated lighting. */
+body:has(.main-content .modern-footer) .modern-footer {
+  box-sizing: border-box;
+  width: 74.75vw;
+  max-width: none;
+  height: 15.2vh;
+  min-height: 0;
+  margin: auto auto 0;
+  padding: 1.4vh 2.8vw;
+border: 1.5px solid rgba(255, 245, 214, 0.55);
+  border-radius: 1.65vw;
+ background: rgba(190, 151, 75, 0.45);
+backdrop-filter: blur(16px) saturate(85%);
+-webkit-backdrop-filter: blur(16px) saturate(85%);
+box-shadow: 0 8px 15px rgba(0, 0, 0, 0.18);
+  animation: none;
+}
+body:has(.main-content .modern-footer) .modern-footer::before { content: none; }
+body:has(.main-content .modern-footer) .modern-footer ul { grid-template-columns: 30% 32.2% 37.8%; }
+body:has(.main-content .modern-footer) .modern-footer li {
+  gap: 1.38vw;
+  padding: 0;
+  text-shadow: 0 1px 2px rgba(55, 33, 8, .36);
+}
+body:has(.main-content .modern-footer) .modern-footer li + li { padding-left: 2.65vw; border-left: 1px solid rgba(255, 245, 215, .8); border-top: 0; }
+body:has(.main-content .modern-footer) .footer-icon {
+  width: 4.2vw;
+  border: 1.7px solid #fff9e7;
+  background: linear-gradient(145deg, #244b71, #0e3052);
+  box-shadow: 0 2px 4px rgba(48, 28, 9, .22);
+}
+body:has(.main-content .modern-footer) .footer-icon svg { width: 55%; height: 55%; }
+body:has(.main-content .modern-footer) .footer-label {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(11px, .94vw, 20px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  margin-bottom: .45vh;
+}
+body:has(.main-content .modern-footer) .footer-value {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(14px, 1.40vw, 29px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+body:has(.main-content .modern-footer) .modern-footer li:last-child .footer-value { font-size: clamp(13px, 1.30vw, 27px); letter-spacing: -.025em; }
+
+/* Smaller/portrait screens use the fully clean landscape, with comfortable controls. */
+@media (max-width: 1050px), (max-aspect-ratio: 4/3), (max-height: 520px) {
+  body:has(.main-content .modern-footer) { --winter-header-height: 64px; }
+  body:has(.main-content .modern-footer) .animated-bg { background-image: url('images/christmas-background.webp'); background-size: cover; }
+  body:has(.main-content .modern-footer) .header { padding: 0 16px; }
+  body:has(.main-content .modern-footer) #monteLogo { width: clamp(110px, 17vw, 175px); }
+  body:has(.main-content .modern-footer) .main-content { padding: 48px 18px 30px; }
+  body:has(.main-content .modern-footer) .main-content .button-row { left: 0; width: min(100%, 730px); gap: 12px; margin-bottom: 12px; }
+  body:has(.main-content .modern-footer) .main-content .btn-main,
+  body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-main { height: clamp(100px, 16vw, 145px); font-size: clamp(15px, 2.25vw, 22px); border-radius: 18px; }
+  body:has(.main-content .modern-footer) .modern-footer { width: min(100%, 900px); height: auto; min-height: 100px; margin: auto auto 0; padding: 16px; border-radius: 20px; }
+  body:has(.main-content .modern-footer) .main-content .button-row + .button-row { margin-bottom: 40px; }
+  body:has(.main-content .modern-footer) .modern-footer li { gap: 10px; }
+  body:has(.main-content .modern-footer) .modern-footer li + li { padding-left: 12px; }
+  body:has(.main-content .modern-footer) .footer-icon { width: 42px; }
+  body:has(.main-content .modern-footer) .footer-label { font-size: 11px; white-space: normal; }
+  body:has(.main-content .modern-footer) .footer-value,
+  body:has(.main-content .modern-footer) .modern-footer li:last-child .footer-value { font-size: 14px; white-space: normal; }
+}
+@media (max-width: 720px) {
+  body:has(.main-content .modern-footer) .header::before { background-size: auto 100%; background-position: center top; background-color: #28517c; border-radius: 0 0 15px 15px; height: 100%; }
+  body:has(.main-content .modern-footer) .tc-title { font-size: clamp(13px, 3.5vw, 20px); }
+  body:has(.main-content .modern-footer) .main-content .button-row { grid-template-columns: 1fr; width: min(100%, 340px); }
+  body:has(.main-content .modern-footer) .main-content .btn-main,
+  body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-main { height: 104px; font-size: 18px; }
+  body:has(.main-content .modern-footer) .modern-footer { width: min(100%, 420px); padding: 12px 20px; }
+  body:has(.main-content .modern-footer) .modern-footer ul { grid-template-columns: 1fr; }
+  body:has(.main-content .modern-footer) .modern-footer li { padding: 12px 0; gap: 15px; }
+  body:has(.main-content .modern-footer) .modern-footer li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,245,215,.65); }
+  body:has(.main-content .modern-footer) .footer-label { font-size: 12px; }
+  body:has(.main-content .modern-footer) .footer-value,
+  body:has(.main-content .modern-footer) .modern-footer li:last-child .footer-value { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.main-content .modern-footer) .animated-bg::before,
+  body:has(.main-content .modern-footer) .animated-bg::after { animation: none; }
+  body:has(.main-content .modern-footer) .main-content .btn-main { transition: none; }
+}
+/* Final spacing adjustments to match the approved mockup. */
+@media (min-width: 1051px) and (min-aspect-ratio: 4/3) and (min-height: 521px) {
+  body:has(.main-content .modern-footer) .main-content .button-row:first-of-type .btn-text { transform: translateY(.65vh); }
+}
+@media (max-width: 720px) {
+  body:has(.main-content .modern-footer) .logo-wrapper {
+    padding: 4px 7px;
+    border-radius: 8px;
+    background: rgba(249, 247, 244, .90);
+  }
+}
+
+/* Christmas background on all secondary pages; homepage stays unchanged. */
+body:not(:has(.main-content .modern-footer)) {
+  background: #b68f81 url('images/christmas-background-desktop.webp') center / cover no-repeat fixed;
+}
+body:not(:has(.main-content .modern-footer)) .animated-bg {
+  background: none;
+  box-shadow: none;
+}
+/* The internal directory has a Bootstrap light wrapper; keep tables readable. */
+body:not(:has(.main-content .modern-footer)) > .bg-light {
+  background-color: rgba(248, 249, 250, 0.86) !important;
+}
+
+/* Christmas header on all secondary pages */
+body:not(:has(.main-content .modern-footer)) .header {
+  height: 8.24vh;
+  padding: 0 2vw;
+  background: none !important;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+body:not(:has(.main-content .modern-footer)) .header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 137.93%;
+  z-index: -1;
+  pointer-events: none;
+  background: url('images/christmas-header.png')
+    center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 5px rgba(29, 20, 21, .35));
+}
+
+body:not(:has(.main-content .modern-footer)) .tc-title {
+  color: white !important;
+}
+
+/* Christmas buttons on secondary pages */
+body:not(:has(.main-content .modern-footer)) .btn-main {
+  width: 280px;
+  height: 160px;
+  max-width: 100%;
+  border: none;
+  border-radius: 24px;
+  background: var(--winter-button) center / 100% 100% no-repeat;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0.94;
+  color: white;
+  box-shadow: 0 7px 13px rgba(0, 0, 0, 0.3);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+body:not(:has(.main-content .modern-footer)) .btn-main::before {
+  content: none;
+}
+
+/* Christmas button colors */
+.btn-main.btn-success {
+  --winter-button: url('images/button-green.png');
+}
+
+.btn-main.btn-primary {
+  --winter-button: url('images/button-blue.png');
+}
+
+.btn-main.btn-warning {
+  --winter-button: url('images/button-gold.png');
+}
+
+.btn-main.btn-danger {
+  --winter-button: url('images/button-stemi.png');
+}
+
+.btn-main.btn-info {
+  --winter-button: url('images/button-teal.png');
+}
+
+/* Preserve Christmas texture on hover */
+body:not(:has(.main-content .modern-footer)) .btn-main:hover {
+  background: var(--winter-button) center / 100% 100% no-repeat;
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+/* GLOBAL CHRISTMAS SNOW */
+body {
+  isolation: isolate;
+}
+
+/* Disable the previous homepage-only snowfall */
+body:has(.main-content .modern-footer) .animated-bg::before,
+body:has(.main-content .modern-footer) .animated-bg::after {
+  display: none;
+}
+
+/* Snowfall on every page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff 90%, transparent),
+    radial-gradient(2px 2px at 80px 100px, #fff 90%, transparent),
+    radial-gradient(2.5px 2.5px at 150px 60px, #fff 90%, transparent),
+    radial-gradient(3px 3px at 220px 180px, #fff 90%, transparent),
+    radial-gradient(2px 2px at 280px 240px, #fff 90%, transparent);
+
+  background-size:
+    350px 350px,
+    280px 280px,
+    400px 400px,
+    450px 450px,
+    300px 300px;
+
+  opacity: 0.75;
+  animation: globalSnowfall 30s linear infinite;
+}
+
+@keyframes globalSnowfall {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position:
+      0 350px,
+      0 560px,
+      0 400px,
+      0 900px,
+      0 600px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}
+@keyframes globalSnowfall {
+  from {
+    background-position: 
+      0 0,
+      0 0,
+      580px 340px;
+  }
+  to {
+    background-position: 
+      0 840px,
+      0 1360px,
+      580px 2380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}

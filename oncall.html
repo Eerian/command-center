@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>On Call</title>
+
+    <!-- CSS only -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/x-icon" href="/images/montefavicon.png" />
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+    <div class="content-wrapper">
+<nav class="header navbar navbar-light">
+  <div class="header-left">
+    <a class="homeBtn" href="index.html">
+      <button class="btn btn-sm btn-light home-button">HOME</button>
+    </a>
+    <div class="logo-wrapper">
+       <img
+      id="monteLogo"
+      src="images/1280px-Montefiore_logo.svg.png"
+      alt="Montefiore Logo"
+    />
+      <!-- <img class="santa-hat" src="images/santahat.png" alt="Santa Hat" /> -->
+    </div>
+  </div>
+
+  <h2 class="tc-title">On Call Schedules</h2>
+</nav>
+
+      
+      <div class="oncall-content">
+        <div class="oncall-container">
+          <label id="oncallservices" for="service">Select a Service:</label>
+
+          <select
+            class="services glass-select"
+            name="service"
+            id="service"
+            onchange="window.open(this.value)"
+            
+          >
+      <optgroup>
+        -- Please Select --
+        <option value="default">Please Select</option>
+
+        <!-- Gen Surg -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:x:/g/personal/epali_montefiore_org/cQoPulMh70cyTZEiFDiNHq2zEgUDf3X-3h5QepSpK25fLMtAtw"
+        >
+          Acute Care Surgery - Moses
+        </option>
+
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:x:/g/personal/epali_montefiore_org/cQpfl19A8eeOR4RmxPlq_3-CEgUDLX7RmT_8fSMESfvwth6Mkg"
+        >
+          Acute Care Surgery - Wakefield
+        </option>
+
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FGeneral%20Surgery%20%2D%20Weiler%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQodro2mDpoTRKzkFD6RX8XlEgUDp9Yrp5PRt6lb9173qxZRKw"
+        >
+          Acute Care Surgery - Weiler
+        </option>
+
+        <option
+          value="https://nam04.safelinks.protection.outlook.com/?url=https%3A%2F%2Fapp.qgenda.com%2Flandingpage%2Fmontefiorecardiology&data=04%7C01%7Canazario%40montefiore.org%7Cc1f10f7f63d0479bbe2b08d9f64e3d41%7C9c01f0fd65e040c089a82dfd51e62025%7C0%7C0%7C637811638189458343%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000&sdata=RXTokknZQumAV%2FP1xkHbbx%2FolCeELz2nkSNAYdhyee0%3D&reserved=0')"
+        >
+          Cardiology (QGenda)
+        </option>
+
+        <!-- Cardiology St John's -->
+        <option
+          value="https://app.qgenda.com/link/view?linkKey=7011d722-62d8-4775-a312-51d039198bb9&landingPageId=7a3d9bb6-62f2-4ce0-b9fb-85b4b8f95abe"
+        >
+          Cardiology - St John's Riverside
+        </option>
+
+        <!-- Cardiology St Joseph's -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:i:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FSt%2E%20Joseph%20Cardiology%2Epng&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQplyp0zOw7URahXVmwLCi5lEgUDWtADAWH29H6yay5n7rChGg"
+        >
+          Cardiology - St Joseph's
+        </option>
+
+        <!-- Critical Care -->
+
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQpLSTNbngqaQ7xiXnRi09isEgUDtPyYZbeOt_x2UeUzgowzHw"
+        >
+          Critical Care
+        </option>
+
+        <!-- CT Surg -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQoZxJ4EHdv4ToYhSylquWQjEgUDsXfEO_xd5373sTC0sJTxIw"
+        >
+          CT Surgery
+        </option>
+
+        <!-- Dermatology -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQoZJSNMhChQRJK2qPhJVuVDEgUDxEVLmfc6zNaZ78qkIE_2Sw"
+        >
+          Dermatology
+        </option>
+        <!-- Detox -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Guides%2FMontefiore%20Nyack%20Detox%20Recovery%20Center%20Workflow%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Guides&share=cQrx%2DjW07tPIQbWgWCSrGgmzEgUDz1BjJnPLilqsjOCdinmlWA"
+        >
+          Detox
+        </option>
+
+        <!-- ECMO -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FECMO%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQrq9Rjd%5FEOzS4n8OMcbv5ncEgUDaIq5S%5F6mStJAzK%5FRTOD1yA"
+        >
+          ECMO
+        </option>
+
+        <!-- ENT -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:x:/g/personal/marayala_montefiore_org/IQBhFDzSK2_VSYXbG3maLMPjAXvP7gHWqKsm0c_VZ-8TLuE?e=zOdOgo&CID=104dd817-dcbe-7bd2-9a87-211096b45825&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjEwMDgwNzkuMTAiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D"
+        >
+          ENT (Call Attending)
+        </option>
+
+        <!-- Hematology -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:x:/g/personal/epali_montefiore_org/cQr__PlFHs_IRINO9x3PEJLGEgUDgeQLmtnvkGJT8muUMJQawg"
+        >
+          Hematology
+        </option>
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQrmU_LJiI8sS6oQeC6gAx55EgUDWVY0swH4YRE8s1lUrwAqSg"
+        >
+          Hand Surgery
+        </option>
+        <!-- Hepatology -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQonftNBk2PxT4ulYmFhWuKpEgUDNSuSSyUhbO2_6wCyF6e7Kw"
+        >
+          Hepatology
+        </option>
+
+        <!-- Liver/Kidney Transplant -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQpgM4Oq1cSCT7RgTgR2DtYsEgUD-RcTuyBVTMhvJ38AKog9bg"
+        >
+          Hepato-Biliary Surgery
+        </option>
+
+        <!-- Important Numbers -->
+
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQqaJUHOS2bYTaUuOtWE_IDGEgUDAV3P5-KFHXYxLHnV0ES_bg"
+        >
+          Important Numbers / Misc.
+        </option>
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQqPi9g8eYybT5MS5ZtevNfwEgUDZPm3A2niW9dF42Dq8YciZQ"
+        >
+          Interventional Radiology (IR) && Neuro IR
+        </option>
+
+        <!-- MMV Hosp -->
+        <!-- <option
+          value="https://docs.google.com/document/d/1u3LgD9hFeRExq1p16qIuEOQLpqS6jmKXt-mI3JbAtqI/edit?tab=t.0"
+        >
+          MMV Hospitalist
+        </option> -->
+
+        <!-- MMV Master -->
+        <!-- <option
+          value="https://docs.google.com/document/d/1pLom6P_k7hPy_XlRVC1K0a5GfdWqLX3eFjj5a7O0FVg/edit?tab=t.0"
+        >
+          MMV Master Schedule
+        </option> -->
+
+        <!-- MMV Ortho -->
+
+        <!-- <option
+          value="https://docs.google.com/document/d/1JX3mF_IPqCsyy8-SSJFkW4cDeNmCrNN6ZX_m0asfnlw/edit?tab=t.0"
+        >
+          MMV Ortho
+        </option> -->
+
+        <!-- MMV Surg -->
+        <!-- <option
+          value="https://docs.google.com/document/d/1VmHxoYp2nbYn2eCmHJYBK0FE_kkjjgutfzLfxQxcL-8/edit?tab=t.0"
+        >
+          MMV Surgery
+        </option> -->
+
+        <!-- Gen Neuro -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FMMV%20Critical%20Care%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQq2eZL3ZJL3TokNSF1cyG%5FlEgUDJefvMEHl3tmVN5cmBgrmGw"
+        >
+         Mount Vernon Critical Care
+        </option>
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQqaJUHOS2bYTaUuOtWE_IDGEgUDAV3P5-KFHXYxLHnV0ES_bg"
+        >
+         Medicine - Call Medicine Consult
+        </option>
+        <option
+          value="https://docs.google.com/spreadsheets/d/1zP-ShwKxdQZ4t1MpqresrEiiLmiEzXOagIGP3TQGIX4/edit?gid=1093693926#gid=1093693926"
+        >
+          Neurology
+        </option>
+        <!-- Gen Neuro Contacts -->
+        <option
+          value="https://docs.google.com/document/d/1CySTHpUakLnPIvTSMXgV8wEmzI-MVikAtkpIoMHERGc/edit?usp=sharing"
+        >
+          Neurology Contact Info
+        </option>
+
+        <!-- Neurosurgery -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FNeurosurgery%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQqEx2YE%5FIvPRbNO4B8dN4O6EgUDb3v7R5R0aJShNVuATtJirw"
+        >
+          Neurosurgery
+        </option>
+
+        <!-- Neurosurgery White Plains -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:x:/g/personal/epali_montefiore_org/cQpWp6KdCNntSaOu2-Oazkn9EgUD2NDKHmrnfIxg6FfclWxsAQ"
+        >
+          Neurosurgery (White Plains)
+        </option>
+                <!-- Neurosurgery White Plains -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQpgM4Oq1cSCT7RgTgR2DtYsEgUD-RcTuyBVTMhvJ38AKog9bg"
+        >
+          Nephrology - Transplant (Call the doctor BELOW "PROCUREMENT")
+        </option>
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQpLn7GCRdbSQomE7Tc5Ww2wEgUDX0xHD6tppJNSD7zxO9Rw9w"
+        >
+          Nephrology - General (After 5PM) (Call Silver Fellow)
+        </option>
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQodSExlW0QnQ69X6o8jFQwzEgUDIzfqlM5nQp-cudmt0hcbmg"
+        >
+          NICU - Neonatology ICU
+        </option>
+
+        <!-- OB/GYN -->
+        <option value="https://app.qgenda.com/landingpage/montefioreobgyn">
+          OB/GYN (QGenda)
+        </option>
+
+        <!-- OMFS -->
+
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQqIlh7hQ8c9TpbInVt82HatEgUDKKuH8m5ezBuKoK7lw_wK5Q"
+        >
+          OMFS
+        </option>
+
+        <!-- Oncology -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:x:/g/personal/epali_montefiore_org/cQqZQgpfyer5TpN8iia02fOSEgUD31mwmwNM-29ONay5iBbDZA"
+        >
+          Oncology
+        </option>
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FSt%20John%20ONC%20%281%29%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQro%2DxdtCnkYSYamGn7AF0l0EgUDaRnDu6Jz8kqYUlZDjyWJ2g"
+        >
+          Oncology - St John 
+        </option>
+
+        <!-- Opto -->
+
+        <option value="opthalmology" disabled>
+          Opthalmology (Page Operator)
+        </option>
+
+        <!-- Opto after 5PM -->
+
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FOpthalmology%20%281%29%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQpfpW52yw5WSbpiTctMbSt3EgUD%2Du2Grhk%2DKZg5xGeLU5x0Cw"
+        >
+          Opthalmology (After 5pm)
+        </option>
+
+        <!-- Ortho -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:i:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FOrthopedics%2Epng&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQrtgGXuu1cPQKYJmrJ%2DZrDeEgUDTH61tax8PCk4J9cUMrsm%2DQ"
+        >
+          Orthopedic Surgery
+        </option>
+
+        <!-- Peds -->
+        <option value="https://app.qgenda.com/landingpage/montepeds">
+          Pediatrics (QGenda)
+        </option>
+
+        <!-- Peds Hematology-->
+        <option
+          value="https://docs.google.com/document/d/1mNwE20ZOhxHG5GXjFaTqDZ16suqHlwH6/edit"
+        >
+          Pediatric Hematology
+        </option>
+
+        <!-- Peds Surg -->
+        <option
+          value="https://montefioreorg.sharepoint.com/sites/MMC-i-Surgery"
+        >
+          Pediatric Surgery
+        </option>
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQqaJUHOS2bYTaUuOtWE_IDGEgUDAV3P5-KFHXYxLHnV0ES_bg"
+        >
+          PICU - Peds ICU (Call PICU Fellow)
+        </option>
+
+        <!-- Plastics -->
+        <option value="plastics" disabled>
+          Plastic Surgery (Page Operator)
+        </option>
+
+        <!-- STROKE -->
+        <option
+          value="https://docs.google.com/spreadsheets/d/1RAP-JckXxZufvZAfwvs0saOxALYNeJUA/edit?gid=914053652#gid=914053652"
+        >
+          Stroke Neurology
+        </option>
+
+        <!-- STROKE White Plains -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FWPH%20Stroke%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQqqWRV1EQa5QIucKKJQnfPIEgUDuqhg%2DoWKtnn2YmEfASlAOw"
+        >
+          Stroke Neurology (White Plains)
+        </option>
+        <!-- Stepdown -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQpp4IfpTh2NS79npD_JOs2kEgUD9K10oohF-yr3m-BUK5gI3w"
+        >
+          Stepdown
+        </option>
+
+        <!-- Heart Transplant -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:w:/g/personal/epali_montefiore_org/cQo1SuQeviovSrck5pRmUF6gEgUDo2BFPqPqQcmfYsFdu233_Q"
+        >
+          Transplant Heart
+        </option>
+
+        <!-- Lung Transplant -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FLung%20Transplant%20%281%29%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQoe4HJMgY3tSpPglq6PpIIpEgUD1wAqMesd0yhvdnB4x3fb8A"
+        >
+          Transplant Lung
+        </option>
+
+        <!-- Urology -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:b:/r/personal/epali_montefiore_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules%2FUrology%2Epdf&parent=%2Fpersonal%2Fepali%5Fmontefiore%5Forg%2FDocuments%2FTC%20Schedules&share=cQpyb0WNIcFyTLFkl%2DT7pi%2D7EgUDkATSnThsfZNore8c6%5FB0dg"
+        >
+          Urology
+        </option>
+        <!-- 
+        <option
+          value="https://docs.google.com/document/d/1gK8L4ZY6vcwtRYIJ4LoHKYi3e03YIdScJRJrr3ANfPY/edit?tab=t.0"
+        >
+          Urology - Wakefield
+        </option>
+
+        <option
+          value="https://docs.google.com/document/d/1dK2eRRGA3w-zyTfzJ5rGUJjS1dghF0Y_3q0w6JmMBYI/edit?tab=t.0"
+        >
+          Urology - Weiler
+        </option> -->
+
+        <!-- Vascular -->
+        <option
+          value="https://montefioreorg-my.sharepoint.com/:x:/g/personal/epali_montefiore_org/cQrceGuayC-LQ5Drqk3UogABEgUDm2Z1_HpeW3nBuzxEXm1g7g"
+        >
+          Vascular Surgery
+        </option>
+
+          </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- <script>
+      window.onload = function () {
+        document.getElementById('service').onchange = function () {
+          var href = this.value;
+          if (href && href !== 'default') {
+            var win = window.open(href, '_blank');
+          }
+        };
+      };
+    </script> -->
+  </body>
+</html>
