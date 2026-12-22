@@ -1,0 +1,273 @@
+/* CHRISTMAS HOME PAGE THEME
+   Scoped to the homepage so existing directory/on-call pages retain their styles.
+   All snowfall is CSS-only; no new JavaScript is required. */
+body:has(.main-content .modern-footer) {
+  --winter-snow-opacity: .48; /* 0 = off; .48 = very light */
+  --winter-snow-speed: 43s;
+  --winter-header-height: 8.24vh;
+  isolation: isolate;
+  background: #b68f81;
+}
+body:has(.main-content .modern-footer) .animated-bg {
+  background: url('images/christmas-background-desktop.webp') center / 100% 100% no-repeat;
+  z-index: -1;
+  box-shadow: none;
+}
+/* Two sparse, slowly moving snow layers behind the actual UI. */
+body:has(.main-content .modern-footer) .animated-bg::before,
+body:has(.main-content .modern-footer) .animated-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 720px 420px;
+  opacity: var(--winter-snow-opacity);
+  animation: winter-snowfall var(--winter-snow-speed) linear infinite;
+}
+body:has(.main-content .modern-footer) .animated-bg::before {
+  background-image: url('images/snow-far.svg');
+}
+body:has(.main-content .modern-footer) .animated-bg::after {
+  background-image: url('images/snow-near.svg');
+  animation-duration: 31s;
+  animation-delay: -13s;
+  opacity: calc(var(--winter-snow-opacity) * .8);
+}
+@keyframes winter-snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 0 420px; }
+}
+/* Keep any previous decorative animation off the homepage. */
+body:has(.main-content .modern-footer) > :is(.snow, .winter-forest, .snow-fx, .sparkle-band) { display: none; }
+
+/* The original garland, bow and icy header rim are a separate transparent image. */
+body:has(.main-content .modern-footer) .header {
+  box-sizing: border-box;
+  height: var(--winter-header-height);
+  min-height: 0;
+  padding: 0 1.65vw 0 1.9vw;
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+  isolation: isolate;
+}
+body:has(.main-content .modern-footer) .header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 137.93%;
+  z-index: -1;
+  pointer-events: none;
+  background: url('images/christmas-header.png') center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 5px rgba(29, 20, 21, .35));
+}
+body:has(.main-content .modern-footer) #monteLogo {
+  display: block;
+  width: 11.8vw;
+  height: auto;
+  max-height: calc(var(--winter-header-height) * .72);
+  object-fit: contain;
+  filter: none;
+  transform: none;
+}
+body:has(.main-content .modern-footer) .tc-title {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(15px, 1.78vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+/* Match the original screenshot's proportional positioning on desktop. */
+body:has(.main-content .modern-footer) .main-content {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  min-height: calc(100vh - var(--winter-header-height));
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 6.53vh 0 7.95vh;
+  overflow: visible;
+}
+body:has(.main-content .modern-footer) .main-content > form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+body:has(.main-content .modern-footer) .main-content .button-row {
+  box-sizing: border-box;
+  position: relative;
+  left: .4vw;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .72vw;
+  width: 48.1vw;
+  margin: 0 auto 2.13vh;
+  animation: none;
+}
+body:has(.main-content .modern-footer) .main-content .button-row + .button-row { margin-bottom: 0; }
+/* Real button elements and live text over the extracted, text-free glass textures. */
+body:has(.main-content .modern-footer) .main-content .btn-main {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 19.6vh;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 1.45vw;
+  background: var(--winter-button) center / 100% 100% no-repeat;
+  box-shadow: 0 7px 13px rgba(21, 18, 24, .42);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(15px, 1.51vw, 31px);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.16;
+  text-transform: uppercase;
+  transition: filter .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-main { height: 18.18vh; }
+body:has(.main-content .modern-footer) .main-content .btn-main::before,
+body:has(.main-content .modern-footer) .main-content .btn-main::after { content: none; }
+body:has(.main-content .modern-footer) .main-content .btn-main .btn-text {
+  display: block;
+  width: auto;
+  max-width: 96%;
+  color: #fffefa;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .52);
+}
+body:has(.main-content .modern-footer) .main-content .button-row:first-of-type .btn-text { max-width: 86%; }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-success { --winter-button: url('images/button-green.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-primary { --winter-button: url('images/button-blue.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-warning { --winter-button: url('images/button-gold.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-danger { --winter-button: url('images/button-stemi.png'); }
+body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-danger:nth-child(2) { --winter-button: url('images/button-stroke.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main.btn-info { --winter-button: url('images/button-teal.png'); }
+body:has(.main-content .modern-footer) .main-content .btn-main:is(:hover, :focus-visible, :active) {
+  background: var(--winter-button) center / 100% 100% no-repeat;
+  filter: brightness(1.09);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 16px rgba(21, 18, 24, .46);
+}
+body:has(.main-content .modern-footer) .main-content .btn-main:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+body:has(.main-content .modern-footer) .main-content .btn-main:active { transform: translateY(0); filter: brightness(.97); }
+
+/* Warm, frosted matte gold contact bar; no animated lighting. */
+body:has(.main-content .modern-footer) .modern-footer {
+  box-sizing: border-box;
+  width: 74.75vw;
+  max-width: none;
+  height: 15.2vh;
+  min-height: 0;
+  margin: auto auto 0;
+  padding: 1.4vh 2.8vw;
+  border: 1.5px solid rgba(255, 245, 214, .92);
+  border-radius: 1.65vw;
+  background: linear-gradient(180deg, rgba(219, 193, 134, .90), rgba(157, 111, 40, .88) 48%, rgba(182, 139, 59, .91) 85%, rgba(209, 164, 80, .93));
+  backdrop-filter: blur(9px) saturate(.8);
+  -webkit-backdrop-filter: blur(9px) saturate(.8);
+  box-shadow: 0 8px 15px rgba(28, 17, 10, .35), inset 0 1px 5px rgba(255, 246, 207, .48);
+  animation: none;
+}
+body:has(.main-content .modern-footer) .modern-footer::before { content: none; }
+body:has(.main-content .modern-footer) .modern-footer ul { grid-template-columns: 30% 32.2% 37.8%; }
+body:has(.main-content .modern-footer) .modern-footer li {
+  gap: 1.38vw;
+  padding: 0;
+  text-shadow: 0 1px 2px rgba(55, 33, 8, .36);
+}
+body:has(.main-content .modern-footer) .modern-footer li + li { padding-left: 2.65vw; border-left: 1px solid rgba(255, 245, 215, .8); border-top: 0; }
+body:has(.main-content .modern-footer) .footer-icon {
+  width: 4.2vw;
+  border: 1.7px solid #fff9e7;
+  background: linear-gradient(145deg, #244b71, #0e3052);
+  box-shadow: 0 2px 4px rgba(48, 28, 9, .22);
+}
+body:has(.main-content .modern-footer) .footer-icon svg { width: 55%; height: 55%; }
+body:has(.main-content .modern-footer) .footer-label {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(11px, .94vw, 20px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  margin-bottom: .45vh;
+}
+body:has(.main-content .modern-footer) .footer-value {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(14px, 1.40vw, 29px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+body:has(.main-content .modern-footer) .modern-footer li:last-child .footer-value { font-size: clamp(13px, 1.30vw, 27px); letter-spacing: -.025em; }
+
+/* Smaller/portrait screens use the fully clean landscape, with comfortable controls. */
+@media (max-width: 1050px), (max-aspect-ratio: 4/3), (max-height: 520px) {
+  body:has(.main-content .modern-footer) { --winter-header-height: 64px; }
+  body:has(.main-content .modern-footer) .animated-bg { background-image: url('images/christmas-background.webp'); background-size: cover; }
+  body:has(.main-content .modern-footer) .header { padding: 0 16px; }
+  body:has(.main-content .modern-footer) #monteLogo { width: clamp(110px, 17vw, 175px); }
+  body:has(.main-content .modern-footer) .main-content { padding: 48px 18px 30px; }
+  body:has(.main-content .modern-footer) .main-content .button-row { left: 0; width: min(100%, 730px); gap: 12px; margin-bottom: 12px; }
+  body:has(.main-content .modern-footer) .main-content .btn-main,
+  body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-main { height: clamp(100px, 16vw, 145px); font-size: clamp(15px, 2.25vw, 22px); border-radius: 18px; }
+  body:has(.main-content .modern-footer) .modern-footer { width: min(100%, 900px); height: auto; min-height: 100px; margin: auto auto 0; padding: 16px; border-radius: 20px; }
+  body:has(.main-content .modern-footer) .main-content .button-row + .button-row { margin-bottom: 40px; }
+  body:has(.main-content .modern-footer) .modern-footer li { gap: 10px; }
+  body:has(.main-content .modern-footer) .modern-footer li + li { padding-left: 12px; }
+  body:has(.main-content .modern-footer) .footer-icon { width: 42px; }
+  body:has(.main-content .modern-footer) .footer-label { font-size: 11px; white-space: normal; }
+  body:has(.main-content .modern-footer) .footer-value,
+  body:has(.main-content .modern-footer) .modern-footer li:last-child .footer-value { font-size: 14px; white-space: normal; }
+}
+@media (max-width: 720px) {
+  body:has(.main-content .modern-footer) .header::before { background-size: auto 100%; background-position: center top; background-color: #28517c; border-radius: 0 0 15px 15px; height: 100%; }
+  body:has(.main-content .modern-footer) .tc-title { font-size: clamp(13px, 3.5vw, 20px); }
+  body:has(.main-content .modern-footer) .main-content .button-row { grid-template-columns: 1fr; width: min(100%, 340px); }
+  body:has(.main-content .modern-footer) .main-content .btn-main,
+  body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-main { height: 104px; font-size: 18px; }
+  body:has(.main-content .modern-footer) .modern-footer { width: min(100%, 420px); padding: 12px 20px; }
+  body:has(.main-content .modern-footer) .modern-footer ul { grid-template-columns: 1fr; }
+  body:has(.main-content .modern-footer) .modern-footer li { padding: 12px 0; gap: 15px; }
+  body:has(.main-content .modern-footer) .modern-footer li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,245,215,.65); }
+  body:has(.main-content .modern-footer) .footer-label { font-size: 12px; }
+  body:has(.main-content .modern-footer) .footer-value,
+  body:has(.main-content .modern-footer) .modern-footer li:last-child .footer-value { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.main-content .modern-footer) .animated-bg::before,
+  body:has(.main-content .modern-footer) .animated-bg::after { animation: none; }
+  body:has(.main-content .modern-footer) .main-content .btn-main { transition: none; }
+}
+/* Final spacing adjustments to match the approved mockup. */
+@media (min-width: 1051px) and (min-aspect-ratio: 4/3) and (min-height: 521px) {
+  body:has(.main-content .modern-footer) .main-content .button-row:first-of-type .btn-text { transform: translateY(.65vh); }
+}
+@media (max-width: 720px) {
+  body:has(.main-content .modern-footer) .logo-wrapper {
+    padding: 4px 7px;
+    border-radius: 8px;
+    background: rgba(249, 247, 244, .90);
+  }
+}
