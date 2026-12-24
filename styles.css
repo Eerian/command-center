@@ -1212,7 +1212,10 @@ body:has(.main-content .modern-footer) .main-content .btn-main.btn-success { --w
 body:has(.main-content .modern-footer) .main-content .btn-main.btn-primary { --winter-button: url('images/button-blue.png'); }
 body:has(.main-content .modern-footer) .main-content .btn-main.btn-warning { --winter-button: url('images/button-gold.png'); }
 body:has(.main-content .modern-footer) .main-content .btn-main.btn-danger { --winter-button: url('images/button-stemi.png'); }
-body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-danger:nth-child(2) { --winter-button: url('images/button-stroke.png'); }
+body:has(.main-content .modern-footer) .main-content .button-row + .button-row .btn-danger:nth-child(2) {
+  --winter-button: url('images/button-stroke.png');
+  filter: hue-rotate(-75deg) saturate(0.65) brightness(0.95);
+}
 body:has(.main-content .modern-footer) .main-content .btn-main.btn-info { --winter-button: url('images/button-teal.png'); }
 body:has(.main-content .modern-footer) .main-content .btn-main:is(:hover, :focus-visible, :active) {
   background: var(--winter-button) center / 100% 100% no-repeat;
